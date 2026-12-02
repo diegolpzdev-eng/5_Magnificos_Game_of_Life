@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------
 -- Module Name: life_core
--- Description: Tablero del Juego de la Vida de Conway (COLS x ROWS, toroidal).
+-- Description: Tablero del Juego de la Vida con la regla HighLife B36/S23 (COLS x ROWS, toroidal).
 --   El tablero vive en registros. Una generacion se calcula fila por fila
 --   (ROWS ciclos) sobreescribiendo en sitio; se guardan las filas viejas que
 --   aun hacen falta (la anterior y la fila 0 para cerrar el toro).
@@ -97,7 +97,7 @@ architecture Behavioral of life_core is
             if dn(l)  = '1' then n := n + 1; end if;
             if dn(c)  = '1' then n := n + 1; end if;
             if dn(d)  = '1' then n := n + 1; end if;
-            if n = 3 or (n = 2 and cur(c) = '1') then
+            if (cur(c) = '0' and (n = 3 or n = 6)) or (cur(c) = '1' and (n = 2 or n = 3)) then
                 r(c) := '1';
             else
                 r(c) := '0';
